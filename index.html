@@ -54,6 +54,9 @@
         border-radius: 2px;
       }
 
+      .js body { opacity: 0; transition: opacity 0.45s ease; }
+      .js body.page-visible { opacity: 1; }
+
       /* ── Single centered column, left-aligned text ── */
       main {
         max-width: 30rem;
@@ -140,6 +143,7 @@
       }
       .site-footer p { margin: 0; }
     </style>
+    <script>document.documentElement.classList.add('js');</script>
   </head>
   <body>
 
@@ -221,6 +225,24 @@
           show(i);
         });
       })();
+    </script>
+    <script>
+      requestAnimationFrame(function () {
+        document.body.classList.add('page-visible');
+      });
+      document.addEventListener('click', function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target.closest('a');
+        if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+        var href = a.getAttribute('href');
+        if (!href || href.charAt(0) === '#') return;
+        var url;
+        try { url = new URL(a.href); } catch (err) { return; }
+        if (url.origin !== location.origin) return;
+        e.preventDefault();
+        document.body.classList.remove('page-visible');
+        setTimeout(function () { location.href = a.href; }, 450);
+      });
     </script>
   </body>
 </html>
