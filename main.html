@@ -161,7 +161,7 @@
         </p>
 
         <p>
-          In May, I graduated Phi Beta Kappa and Magna cum Laude from Columbia University, where I studied international relations and statistics
+          In May, I graduated Phi Beta Kappa and <em>magna cum laude</em> from Columbia University, where I studied international relations and statistics
           and covered the 2024 pro-Palestine protests as a photo and video journalist. My extracurriculars and internships spanned
           journalism, free speech advocacy, and data analytics—having worked at NBC News and PEN America, among other organizations.
         </p>
@@ -261,7 +261,9 @@
     </script>
     <script>
       requestAnimationFrame(function () {
-        document.body.classList.add('page-visible');
+        requestAnimationFrame(function () {
+          document.body.classList.add('page-visible');
+        });
       });
       document.addEventListener('click', function (e) {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
