@@ -69,12 +69,7 @@ h1 {
   gap: 2rem;
   align-items: start;
 }
-.gallery figure {
-  position: relative;
-  margin: 0;
-  overflow: hidden;
-  border-radius: 2px;
-}
+.gallery figure { margin: 0; }
 .gallery a { display: block; text-decoration: none; }
 .gallery img {
   display: block;
@@ -87,35 +82,6 @@ h1 {
 /* Every photograph is shown at 3:2 (landscape) or 2:3 (portrait). */
 .landscape img { aspect-ratio: 3 / 2; }
 .portrait img { aspect-ratio: 2 / 3; }
-/* Captions sit on top of the photo and fade in on hover. */
-.gallery figcaption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  margin: 0;
-  padding: 2rem 1rem 0.75rem;
-  color: var(--bg);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  background: linear-gradient(to top, rgba(31, 58, 44, 0.85), rgba(31, 58, 44, 0));
-  opacity: 0;
-  transform: translateY(0.5rem);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  pointer-events: none;
-}
-.gallery figure:hover figcaption,
-.gallery figure:focus-within figcaption {
-  opacity: 1;
-  transform: translateY(0);
-}
-/* Touch screens have no hover, so captions are always visible there. */
-@media (hover: none) {
-  .gallery figcaption {
-    opacity: 1;
-    transform: none;
-  }
-}
 @media (max-width: 700px) {
   .columns { grid-template-columns: 1fr; }
 }
@@ -139,68 +105,47 @@ h1 {
 <div class="gallery">
 
 <figure class="landscape">
+<a href="images/Protest6_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/Protest6_low_res.jpg" alt="Detained protesters led toward a police van at night" loading="lazy"></a>
+</figure>
+
+<figure class="landscape">
 <a href="images/AAUP_presser_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/AAUP_presser_low_res.jpg" alt="Speaker addressing a bank of microphones at an outdoor press conference" loading="lazy"></a>
-<figcaption>Speaker addressing a bank of microphones at an outdoor press conference</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/Protest1_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/Protest1_low_res.jpg" alt="Protesters in keffiyehs lit by emergency lights at night" loading="lazy"></a>
-<figcaption>Protesters in keffiyehs lit by emergency lights at night</figcaption>
-</figure>
-
-<figure class="landscape">
-<a href="images/alma_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/alma_low_res.JPG" alt="Alma Mater statue silhouetted against Low Library at dusk" loading="lazy"></a>
-<figcaption>Alma Mater statue silhouetted against Low Library at dusk</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/MilsteinSweep_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/MilsteinSweep_low_res.jpg" alt="NYPD officer beside police vehicles with flashing lights" loading="lazy"></a>
-<figcaption>NYPD officer beside police vehicles with flashing lights</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/KraftCenter_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/KraftCenter_low_res.jpg" alt="Masked protesters standing near a building entrance at dusk" loading="lazy"></a>
-<figcaption>Masked protesters standing near a building entrance at dusk</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/PoliceButler_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/PoliceButler_low_res.jpg" alt="Line of NYPD officers outside a university building" loading="lazy"></a>
-<figcaption>Line of NYPD officers outside a university building</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/Protest2_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/Protest2_low_res.jpg" alt="Police and protesters on a city street" loading="lazy"></a>
-<figcaption>Police and protesters on a city street</figcaption>
-</figure>
-
-<figure class="landscape">
-<a href="images/Protest6_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/Protest6_low_res.jpg" alt="Detained protesters led toward a police van at night" loading="lazy"></a>
-<figcaption>Detained protesters led toward a police van at night</figcaption>
-</figure>
-
-<figure class="landscape">
-<a href="images/butler_fish_eye_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/butler_fish_eye_low_res.JPG" alt="Fisheye view of Columbia's campus at dusk" loading="lazy"></a>
-<figcaption>Fisheye view of Columbia&rsquo;s campus at dusk</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/Protest3_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/Protest3_low_res.jpg" alt="Speaker at a press conference surrounded by supporters" loading="lazy"></a>
-<figcaption>Speaker at a press conference surrounded by supporters</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/Protest4_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/Protest4_low_res.jpg" alt="Two police officers in helmets" loading="lazy"></a>
-<figcaption>Two police officers in helmets</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/Protest7.JPG" target="_blank" rel="noopener noreferrer"><img src="images/Protest7.JPG" alt="Protester in a keffiyeh near a street vendor truck" loading="lazy"></a>
-<figcaption>Protester in a keffiyeh near a street vendor truck</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/ButlerSweep.JPG" target="_blank" rel="noopener noreferrer"><img src="images/ButlerSweep.JPG" alt="Police outside a university building entrance" loading="lazy"></a>
-<figcaption>Police outside a university building entrance</figcaption>
 </figure>
 
 </div>
@@ -212,47 +157,42 @@ h1 {
 
 <figure class="landscape">
 <a href="images/Oscar_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/Oscar_low_res.JPG" alt="Oscar" loading="lazy"></a>
-<figcaption>Oscar</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/nicole_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/nicole_low_res.jpg" alt="Portrait of Nicole" loading="lazy"></a>
-<figcaption>Portrait of Nicole</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/venice_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/venice_low_res.JPG" alt="Canal in Venice at golden hour" loading="lazy"></a>
-<figcaption>Canal in Venice at golden hour</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/John_kent_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/John_kent_low_res.JPG" alt="John Kent standing in a wooded ravine" loading="lazy"></a>
-<figcaption>John Kent standing in a wooded ravine</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/group_low_res.jpeg" target="_blank" rel="noopener noreferrer"><img src="images/group_low_res.jpeg" alt="Graduates in blue gowns beneath a blossoming tree" loading="lazy"></a>
-<figcaption>Graduates in blue gowns beneath a blossoming tree</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/venice2_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/venice2_low_res.jpg" alt="Gondola on a Venice canal" loading="lazy"></a>
-<figcaption>Gondola on a Venice canal</figcaption>
 </figure>
 
 <figure class="landscape">
 <a href="images/leave_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/leave_low_res.jpg" alt="Swirling leaves and water in motion" loading="lazy"></a>
-<figcaption>Swirling leaves and water in motion</figcaption>
-</figure>
-
-<figure class="landscape">
-<a href="images/john_kent_low_res2.jpg" target="_blank" rel="noopener noreferrer"><img src="images/john_kent_low_res2.jpg" alt="John Kent beside a woodland waterfall" loading="lazy"></a>
-<figcaption>John Kent beside a woodland waterfall</figcaption>
 </figure>
 
 <figure class="portrait">
 <a href="images/field_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/field_low_res.JPG" alt="Field at dusk" loading="lazy"></a>
-<figcaption>Field at dusk</figcaption>
+</figure>
+
+<figure class="landscape">
+<a href="images/alma_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/alma_low_res.JPG" alt="Alma Mater statue silhouetted against Low Library at dusk" loading="lazy"></a>
+</figure>
+
+<figure class="landscape">
+<a href="images/butler_fish_eye_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/butler_fish_eye_low_res.JPG" alt="Fisheye view of Columbia's campus at dusk" loading="lazy"></a>
 </figure>
 
 </div>
