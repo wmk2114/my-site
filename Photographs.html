@@ -37,7 +37,7 @@ a {
 a:hover { text-decoration-color: var(--link); }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 2px; }
 main {
-  max-width: 64rem;
+  max-width: 30rem;
   margin: 0 auto;
   padding: clamp(2rem, 6vh, 4rem) 1.5rem 3rem;
 }
@@ -49,37 +49,28 @@ h1 {
   font-size: clamp(1.5rem, 4vw, 1.85rem);
   line-height: 1.25;
 }
-.columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.tabs {
+  display: flex;
   gap: 2rem;
-  align-items: start;
-}
-.columns h2 {
-  margin: 0 0 1.5rem;
+  margin: 0 0 2rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--line);
-  font-weight: 700;
+}
+.tab {
+  all: unset;
+  cursor: pointer;
+  font-weight: 400;
   font-size: 1.25rem;
   line-height: 1.25;
-}
-.toggle {
-  all: unset;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  width: 100%;
-  cursor: pointer;
+  color: var(--muted);
   box-sizing: border-box;
 }
-.toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 2px; }
-.toggle .chevron {
-  font-size: 0.8em;
-  color: var(--muted);
-  transition: transform 0.2s ease;
+.tab:hover { color: var(--text); }
+.tab:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 2px; }
+.tab[aria-selected="true"] {
+  font-weight: 700;
+  color: var(--text);
 }
-.toggle[aria-expanded="false"] .chevron { transform: rotate(-90deg); }
-.gallery[hidden] { display: none; }
 .gallery {
   display: grid;
   grid-template-columns: 1fr;
@@ -99,11 +90,8 @@ h1 {
 /* Every photograph is shown at 3:2 (landscape) or 2:3 (portrait). */
 .landscape img { aspect-ratio: 3 / 2; }
 .portrait img { aspect-ratio: 2 / 3; }
-@media (max-width: 700px) {
-  .columns { grid-template-columns: 1fr; }
-}
 .site-footer {
-  max-width: 64rem;
+  max-width: 30rem;
   margin: 0 auto;
   padding: 0 1.5rem 3rem;
   color: var(--muted);
@@ -115,11 +103,12 @@ h1 {
 <main>
 <a class="back" href="index.html"><span class="back-arrow" aria-hidden="true">←</span> back</a>
 <h1>Photographs</h1>
-<div class="columns">
-
-<section aria-labelledby="journalism-heading">
-<h2 id="journalism-heading"><button class="toggle" type="button" aria-expanded="true" aria-controls="journalism-gallery">Journalism<span class="chevron" aria-hidden="true">▾</span></button></h2>
-<div class="gallery" id="journalism-gallery">
+<div class="tabs" role="tablist" aria-label="Photograph collections">
+<button class="tab" type="button" role="tab" id="tab-journalism" aria-selected="true" aria-controls="journalism-panel">College journalism</button>
+<button class="tab" type="button" role="tab" id="tab-life" aria-selected="false" aria-controls="life-panel">My life otherwise</button>
+</div>
+<div role="tabpanel" id="journalism-panel" aria-labelledby="tab-journalism">
+<div class="gallery">
 
 <figure class="landscape">
 <a href="images/Protest6_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/Protest6_low_res.jpg" alt="Detained protesters led toward a police van at night" loading="lazy"></a>
@@ -166,11 +155,9 @@ h1 {
 </figure>
 
 </div>
-</section>
-
-<section aria-labelledby="life-heading">
-<h2 id="life-heading"><button class="toggle" type="button" aria-expanded="true" aria-controls="life-gallery">My life otherwise<span class="chevron" aria-hidden="true">▾</span></button></h2>
-<div class="gallery" id="life-gallery">
+</div>
+<div role="tabpanel" id="life-panel" aria-labelledby="tab-life" hidden>
+<div class="gallery">
 
 <figure class="landscape">
 <a href="images/Oscar_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/Oscar_low_res.JPG" alt="Oscar" loading="lazy"></a>
@@ -237,19 +224,20 @@ h1 {
 </figure>
 
 </div>
-</section>
-
 </div>
 </main>
 <footer class="site-footer">
 <p>&copy; 2026 Wyatt King</p>
 </footer>
 <script>
-document.querySelectorAll('.toggle').forEach(function (button) {
-  button.addEventListener('click', function () {
-    var open = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!open));
-    document.getElementById(button.getAttribute('aria-controls')).hidden = open;
+document.querySelectorAll('.tab').forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+    });
+    document.querySelectorAll('[role="tabpanel"]').forEach(function (panel) {
+      panel.hidden = panel.id !== tab.getAttribute('aria-controls');
+    });
   });
 });
 </script>
