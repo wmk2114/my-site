@@ -36,6 +36,8 @@ a {
 }
 a:hover { text-decoration-color: var(--link); }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 2px; }
+.js body { opacity: 0; transition: opacity 0.45s ease; }
+.js body.page-visible { opacity: 1; }
 main {
   max-width: 30rem;
   margin: 0 auto;
@@ -297,6 +299,22 @@ if ('IntersectionObserver' in window) {
 } else {
   figures.forEach(function (fig) { fig.classList.add('in-view'); });
 }
+requestAnimationFrame(function () {
+  document.body.classList.add('page-visible');
+});
+document.addEventListener('click', function (e) {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var a = e.target.closest('a');
+  if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+  var href = a.getAttribute('href');
+  if (!href || href.charAt(0) === '#') return;
+  var url;
+  try { url = new URL(a.href); } catch (err) { return; }
+  if (url.origin !== location.origin) return;
+  e.preventDefault();
+  document.body.classList.remove('page-visible');
+  setTimeout(function () { location.href = a.href; }, 450);
+});
 </script>
 </body>
 </html>
