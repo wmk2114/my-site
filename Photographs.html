@@ -63,6 +63,23 @@ h1 {
   font-size: 1.25rem;
   line-height: 1.25;
 }
+.toggle {
+  all: unset;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 2px; }
+.toggle .chevron {
+  font-size: 0.8em;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.toggle[aria-expanded="false"] .chevron { transform: rotate(-90deg); }
+.gallery[hidden] { display: none; }
 .gallery {
   display: grid;
   grid-template-columns: 1fr;
@@ -101,8 +118,8 @@ h1 {
 <div class="columns">
 
 <section aria-labelledby="journalism-heading">
-<h2 id="journalism-heading">Journalism</h2>
-<div class="gallery">
+<h2 id="journalism-heading"><button class="toggle" type="button" aria-expanded="true" aria-controls="journalism-gallery">Journalism<span class="chevron" aria-hidden="true">▾</span></button></h2>
+<div class="gallery" id="journalism-gallery">
 
 <figure class="landscape">
 <a href="images/Protest6_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/Protest6_low_res.jpg" alt="Detained protesters led toward a police van at night" loading="lazy"></a>
@@ -152,8 +169,8 @@ h1 {
 </section>
 
 <section aria-labelledby="life-heading">
-<h2 id="life-heading">My life otherwise</h2>
-<div class="gallery">
+<h2 id="life-heading"><button class="toggle" type="button" aria-expanded="true" aria-controls="life-gallery">My life otherwise<span class="chevron" aria-hidden="true">▾</span></button></h2>
+<div class="gallery" id="life-gallery">
 
 <figure class="landscape">
 <a href="images/Oscar_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/Oscar_low_res.JPG" alt="Oscar" loading="lazy"></a>
@@ -227,5 +244,14 @@ h1 {
 <footer class="site-footer">
 <p>&copy; 2026 Wyatt King</p>
 </footer>
+<script>
+document.querySelectorAll('.toggle').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var open = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!open));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = open;
+  });
+});
+</script>
 </body>
 </html>
