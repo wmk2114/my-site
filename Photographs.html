@@ -85,7 +85,13 @@ h1 {
   height: 100%;
   object-fit: cover;
   background: var(--line);
-  border-radius: 2px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(31, 58, 44, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.gallery a:hover img, .gallery a:focus-visible img {
+  transform: scale(1.02);
+  box-shadow: 0 8px 26px rgba(31, 58, 44, 0.24);
 }
 /* Every photograph is shown at 3:2 (landscape) or 2:3 (portrait). */
 .landscape img { aspect-ratio: 3 / 2; }
@@ -115,31 +121,7 @@ h1 {
 </figure>
 
 <figure class="landscape">
-<a href="images/AAUP_presser_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/AAUP_presser_low_res.jpg" alt="Speaker addressing a bank of microphones at an outdoor press conference" loading="lazy"></a>
-</figure>
-
-<figure class="landscape">
-<a href="images/Protest1_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/Protest1_low_res.jpg" alt="Protesters in keffiyehs lit by emergency lights at night" loading="lazy"></a>
-</figure>
-
-<figure class="landscape">
-<a href="images/MilsteinSweep_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/MilsteinSweep_low_res.jpg" alt="NYPD officer beside police vehicles with flashing lights" loading="lazy"></a>
-</figure>
-
-<figure class="landscape">
 <a href="images/KraftCenter_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/KraftCenter_low_res.jpg" alt="Masked protesters standing near a building entrance at dusk" loading="lazy"></a>
-</figure>
-
-<figure class="landscape">
-<a href="images/PoliceButler_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/PoliceButler_low_res.jpg" alt="Line of NYPD officers outside a university building" loading="lazy"></a>
-</figure>
-
-<figure class="landscape">
-<a href="images/Protest2_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/Protest2_low_res.jpg" alt="Police and protesters on a city street" loading="lazy"></a>
-</figure>
-
-<figure class="landscape">
-<a href="images/Protest3_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/Protest3_low_res.jpg" alt="Speaker at a press conference surrounded by supporters" loading="lazy"></a>
 </figure>
 
 <figure class="landscape">
@@ -147,11 +129,35 @@ h1 {
 </figure>
 
 <figure class="landscape">
+<a href="images/ButlerSweep.JPG" target="_blank" rel="noopener noreferrer"><img src="images/ButlerSweep.JPG" alt="Police outside a university building entrance" loading="lazy"></a>
+</figure>
+
+<figure class="landscape">
+<a href="images/Protest3_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/Protest3_low_res.jpg" alt="Speaker at a press conference surrounded by supporters" loading="lazy"></a>
+</figure>
+
+<figure class="landscape">
 <a href="images/Protest7.JPG" target="_blank" rel="noopener noreferrer"><img src="images/Protest7.JPG" alt="Protester in a keffiyeh near a street vendor truck" loading="lazy"></a>
 </figure>
 
 <figure class="landscape">
-<a href="images/ButlerSweep.JPG" target="_blank" rel="noopener noreferrer"><img src="images/ButlerSweep.JPG" alt="Police outside a university building entrance" loading="lazy"></a>
+<a href="images/Protest1_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/Protest1_low_res.jpg" alt="Protesters in keffiyehs lit by emergency lights at night" loading="lazy"></a>
+</figure>
+
+<figure class="landscape">
+<a href="images/Protest2_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/Protest2_low_res.jpg" alt="Police and protesters on a city street" loading="lazy"></a>
+</figure>
+
+<figure class="landscape">
+<a href="images/AAUP_presser_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/AAUP_presser_low_res.jpg" alt="Speaker addressing a bank of microphones at an outdoor press conference" loading="lazy"></a>
+</figure>
+
+<figure class="landscape">
+<a href="images/PoliceButler_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/PoliceButler_low_res.jpg" alt="Line of NYPD officers outside a university building" loading="lazy"></a>
+</figure>
+
+<figure class="landscape">
+<a href="images/MilsteinSweep_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/MilsteinSweep_low_res.jpg" alt="NYPD officer beside police vehicles with flashing lights" loading="lazy"></a>
 </figure>
 
 </div>
@@ -159,16 +165,8 @@ h1 {
 <div role="tabpanel" id="life-panel" aria-labelledby="tab-life" hidden>
 <div class="gallery">
 
-<figure class="landscape">
-<a href="images/Oscar_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/Oscar_low_res.JPG" alt="Oscar" loading="lazy"></a>
-</figure>
-
-<figure class="landscape">
-<a href="images/nicole_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/nicole_low_res.jpg" alt="Portrait of Nicole" loading="lazy"></a>
-</figure>
-
-<figure class="landscape">
-<a href="images/venice_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/venice_low_res.JPG" alt="Canal in Venice at golden hour" loading="lazy"></a>
+<figure class="portrait">
+<a href="images/sunset_sea_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/sunset_sea_low_res.jpg" alt="Sun setting over the sea beside a rocky island" loading="lazy"></a>
 </figure>
 
 <figure class="landscape">
@@ -176,15 +174,11 @@ h1 {
 </figure>
 
 <figure class="landscape">
-<a href="images/group_low_res.jpeg" target="_blank" rel="noopener noreferrer"><img src="images/group_low_res.jpeg" alt="Graduates in blue gowns beneath a blossoming tree" loading="lazy"></a>
+<a href="images/nicole_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/nicole_low_res.jpg" alt="Portrait of Nicole" loading="lazy"></a>
 </figure>
 
-<figure class="landscape">
-<a href="images/venice2_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/venice2_low_res.jpg" alt="Gondola on a Venice canal" loading="lazy"></a>
-</figure>
-
-<figure class="landscape">
-<a href="images/leave_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/leave_low_res.jpg" alt="Swirling leaves and water in motion" loading="lazy"></a>
+<figure class="portrait">
+<a href="images/waterfall_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/waterfall_low_res.jpg" alt="A young man standing shirtless beneath a waterfall" loading="lazy"></a>
 </figure>
 
 <figure class="portrait">
@@ -192,15 +186,7 @@ h1 {
 </figure>
 
 <figure class="landscape">
-<a href="images/butler_fish_eye_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/butler_fish_eye_low_res.JPG" alt="Fisheye view of Columbia's campus at dusk" loading="lazy"></a>
-</figure>
-
-<figure class="portrait">
-<a href="images/sunset_street_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/sunset_street_low_res.jpg" alt="Sun setting down a city street between silhouetted buildings" loading="lazy"></a>
-</figure>
-
-<figure class="portrait">
-<a href="images/sunset_sea_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/sunset_sea_low_res.jpg" alt="Sun setting over the sea beside a rocky island" loading="lazy"></a>
+<a href="images/washington_monument_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/washington_monument_low_res.jpg" alt="The Washington Monument at dusk under orange clouds" loading="lazy"></a>
 </figure>
 
 <figure class="portrait">
@@ -211,16 +197,32 @@ h1 {
 <a href="images/david_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/david_low_res.jpg" alt="A man standing before Michelangelo's David" loading="lazy"></a>
 </figure>
 
-<figure class="portrait">
-<a href="images/waterfall_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/waterfall_low_res.jpg" alt="A young man standing shirtless beneath a waterfall" loading="lazy"></a>
+<figure class="landscape">
+<a href="images/venice_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/venice_low_res.JPG" alt="Canal in Venice at golden hour" loading="lazy"></a>
 </figure>
 
 <figure class="landscape">
-<a href="images/washington_monument_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/washington_monument_low_res.jpg" alt="The Washington Monument at dusk under orange clouds" loading="lazy"></a>
+<a href="images/leave_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/leave_low_res.jpg" alt="Swirling leaves and water in motion" loading="lazy"></a>
 </figure>
 
 <figure class="portrait">
 <a href="images/frog_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/frog_low_res.jpg" alt="A small brightly coloured frog on moss" loading="lazy"></a>
+</figure>
+
+<figure class="portrait">
+<a href="images/sunset_street_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/sunset_street_low_res.jpg" alt="Sun setting down a city street between silhouetted buildings" loading="lazy"></a>
+</figure>
+
+<figure class="landscape">
+<a href="images/butler_fish_eye_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/butler_fish_eye_low_res.JPG" alt="Fisheye view of Columbia's campus at dusk" loading="lazy"></a>
+</figure>
+
+<figure class="landscape">
+<a href="images/venice2_low_res.jpg" target="_blank" rel="noopener noreferrer"><img src="images/venice2_low_res.jpg" alt="Gondola on a Venice canal" loading="lazy"></a>
+</figure>
+
+<figure class="landscape">
+<a href="images/Oscar_low_res.JPG" target="_blank" rel="noopener noreferrer"><img src="images/Oscar_low_res.JPG" alt="Oscar" loading="lazy"></a>
 </figure>
 
 </div>
